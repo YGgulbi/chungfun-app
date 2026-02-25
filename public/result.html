@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>청펀 — 나의 분석 결과</title>
+    <meta name="description" content="경험 데이터 기반 AI 분석 결과 - 좋아하는 일, 잘하는 일, 추천 프로젝트" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/result.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-logo">청펀</a>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <button class="btn-ghost" id="btn-share" onclick="shareResult()" style="padding:8px 18px;font-size:13px;">📤
+                공유하기</button>
+            <a href="/analyze" class="btn-primary" style="padding:8px 18px;font-size:13px;">↺ 다시 분석</a>
+        </div>
+    </nav>
+
+    <!-- 데이터 없을 때 -->
+    <div id="no-data" style="display:none;">
+        <div class="container" style="padding-top:160px;text-align:center;">
+            <div style="font-size:64px;margin-bottom:24px;">🤔</div>
+            <h2 style="font-size:28px;margin-bottom:12px;">분석 결과가 없습니다</h2>
+            <p style="color:var(--text-secondary);margin-bottom:32px;">먼저 분석을 진행해 주세요.</p>
+            <a href="/analyze" class="btn-primary">분석 시작하기 →</a>
+        </div>
+    </div>
+
+    <!-- 결과 컨테이너 -->
+    <div id="result-root" style="display:none;">
+
+        <!-- ─── 히어로 배너 ──────────────────────────────────────────────────────── -->
+        <div class="result-hero">
+            <div class="result-hero-orb orb-a"></div>
+            <div class="result-hero-orb orb-b"></div>
+            <div class="container">
+                <div class="result-hero-content">
+                    <div class="badge animate-fadeInUp" style="margin-bottom:16px;">✨ AI 분석 완료</div>
+                    <h1 class="result-hero-title animate-fadeInUp-delay-1">나의 분석 결과</h1>
+                    <div class="result-summary-card glass-card animate-fadeInUp-delay-2" id="result-summary">
+                        <!-- JS 삽입 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container result-body">
+
+            <!-- ─── 좋아하는 일 ────────────────────────────────────────────────────── -->
+            <section class="result-section animate-fadeInUp">
+                <div class="result-section-header">
+                    <div class="result-section-icon love-icon">💜</div>
+                    <div>
+                        <h2 class="result-section-title">좋아하는 일</h2>
+                        <p class="result-section-desc">경험 데이터에서 반복적으로 나타난 내가 즐기는 것들</p>
+                    </div>
+                </div>
+                <div class="cards-grid" id="loves-grid">
+                    <!-- JS 삽입 -->
+                </div>
+            </section>
+
+            <!-- ─── 잘하는 일 ─────────────────────────────────────────────────────── -->
+            <section class="result-section animate-fadeInUp">
+                <div class="result-section-header">
+                    <div class="result-section-icon strength-icon">⚡</div>
+                    <div>
+                        <h2 class="result-section-title">잘하는 일</h2>
+                        <p class="result-section-desc">주변의 반응과 경험 패턴에서 도출된 나의 강점</p>
+                    </div>
+                </div>
+                <div class="cards-grid" id="strengths-grid">
+                    <!-- JS 삽입 -->
+                </div>
+            </section>
+
+            <!-- ─── 추천 프로젝트 ─────────────────────────────────────────────────── -->
+            <section class="result-section animate-fadeInUp">
+                <div class="result-section-header">
+                    <div class="result-section-icon project-icon">🚀</div>
+                    <div>
+                        <h2 class="result-section-title">지금 바로 시작할 수 있는 프로젝트</h2>
+                        <p class="result-section-desc">좋아하는 것과 잘하는 것을 결합한 실행 가능한 제안</p>
+                    </div>
+                </div>
+                <div class="projects-list" id="projects-list">
+                    <!-- JS 삽입 -->
+                </div>
+            </section>
+
+            <!-- ─── 인사이트 ─────────────────────────────────────────────────────── -->
+            <section class="result-section animate-fadeInUp">
+                <div class="insight-card glass-card" id="insight-card">
+                    <!-- JS 삽입 -->
+                </div>
+            </section>
+
+            <!-- ─── 하단 CTA ──────────────────────────────────────────────────────── -->
+            <section class="result-cta">
+                <div class="glass-card result-cta-card">
+                    <h3>다음 단계가 궁금하신가요?</h3>
+                    <p>더 정확한 분석 도구와 맞춤형 로드맵, 곧 업데이트될 예정이에요.</p>
+                    <div class="result-cta-btns">
+                        <a href="/analyze" class="btn-primary">↺ 다시 분석하기</a>
+                        <a href="/" class="btn-ghost">← 홈으로</a>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /container -->
+    </div><!-- /result-root -->
+
+    <script src="/js/result.js"></script>
+</body>
+
+</html>

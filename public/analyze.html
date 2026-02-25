@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>청펀 — 나를 분석하기</title>
+    <meta name="description" content="경험과 데이터를 입력하면 AI가 분석하여 좋아하는 일·잘하는 일·실행 프로젝트를 제안합니다." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/analyze.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-logo">청펀</a>
+        <div class="step-progress" id="step-progress">
+            <div class="step-dot active" data-step="1"><span>1</span><label>경험</label></div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="2"><span>2</span><label>질문</label></div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="3"><span>3</span><label>추가</label></div>
+        </div>
+        <a href="/" class="btn-ghost" style="padding:8px 18px;font-size:13px;">← 돌아가기</a>
+    </nav>
+
+    <div class="analyze-wrapper">
+
+        <!-- ══ STEP 1 : 경험 타임라인 ══════════════════════════════════════════ -->
+        <div class="step-panel active" id="step-1">
+            <div class="step-header">
+                <div class="step-badge">STEP 01</div>
+                <h1 class="step-title">경험 타임라인</h1>
+                <p class="step-desc">
+                    몰입했던 순간, 주변에서 칭찬받은 일, 시간 가는 줄 몰랐던 경험들을 떠올려 보세요.<br />
+                    구체적일수록 더 정확한 분석이 가능해요.
+                </p>
+            </div>
+
+            <!-- 태그 선택 -->
+            <div class="tag-selector glass-card">
+                <div class="tag-selector-label">경험 유형을 선택하세요</div>
+                <div class="tag-options">
+                    <button class="tag-opt active" data-tag="몰입했던 순간" id="tag-flow">⚡ 몰입했던 순간</button>
+                    <button class="tag-opt" data-tag="칭찬받은 일" id="tag-praise">🌟 칭찬받은 일</button>
+                    <button class="tag-opt" data-tag="시간 가는 줄 몰랐던 것" id="tag-timeless">🕐 시간 가는 줄 몰랐던 것</button>
+                    <button class="tag-opt" data-tag="후회되는 경험" id="tag-regret">💭 후회되는 경험</button>
+                </div>
+            </div>
+
+            <!-- 입력 폼 -->
+            <div class="experience-input glass-card">
+                <div class="input-row">
+                    <div class="input-group" style="flex:1">
+                        <label class="input-label" for="exp-period">📅 시기 (선택)</label>
+                        <input type="text" id="exp-period" class="text-input" placeholder="예) 고등학교 2학년, 작년 여름…" />
+                    </div>
+                    <div class="input-group" style="flex:2">
+                        <label class="input-label" for="exp-content">✏️ 경험 내용</label>
+                        <input type="text" id="exp-content" class="text-input" placeholder="구체적으로 무슨 일이었나요?" />
+                    </div>
+                    <button class="btn-add" id="btn-add-exp" onclick="addExperience()">추가 +</button>
+                </div>
+            </div>
+
+            <!-- 경험 리스트 -->
+            <div id="experience-list" class="experience-list">
+                <div class="exp-empty-hint">
+                    <span>📝</span>
+                    <span>경험을 추가하면 여기에 표시됩니다. 최소 2개 이상 입력해 주세요.</span>
+                </div>
+            </div>
+
+            <div class="step-nav">
+                <div></div>
+                <button class="btn-primary" id="step1-next" onclick="goToStep(2)" disabled>
+                    다음 단계로 → <span class="step-hint">(최소 2개 필요)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ STEP 2 : 심층 질문 ════════════════════════════════════════════════ -->
+        <div class="step-panel" id="step-2">
+            <div class="step-header">
+                <div class="step-badge">STEP 02</div>
+                <h1 class="step-title">심층 질문 답변</h1>
+                <p class="step-desc">
+                    패턴을 찾기 위한 핵심 질문들입니다. 길게 생각하지 말고 솔직하게 적어보세요.
+                </p>
+            </div>
+
+            <div class="qa-list" id="qa-list">
+                <!-- JS로 생성 -->
+            </div>
+
+            <div class="step-nav">
+                <button class="btn-ghost" onclick="goToStep(1)">← 이전</button>
+                <button class="btn-primary" id="step2-next" onclick="goToStep(3)">
+                    마지막 단계로 →
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ STEP 3 : 추가 입력 ════════════════════════════════════════════════ -->
+        <div class="step-panel" id="step-3">
+            <div class="step-header">
+                <div class="step-badge">STEP 03</div>
+                <h1 class="step-title">마지막으로 하고 싶은 말</h1>
+                <p class="step-desc">
+                    앞에서 미처 말하지 못한 것들, AI에게 직접 전달하고 싶은 것들을 자유롭게 적어 주세요.<br />
+                    관심사, 고민, 꿈, 무엇이든 좋습니다.
+                </p>
+            </div>
+
+            <div class="glass-card" style="padding:28px;">
+                <label class="input-label" for="free-text">💬 자유 입력 (선택)</label>
+                <textarea id="free-text" class="text-input textarea" rows="8"
+                    placeholder="예) 요즘 디자인에 관심이 많고, 창업을 하고 싶은데 방향을 모르겠어요. 사람들과 함께하는 걸 좋아해서 혼자 공부보다 팀 프로젝트가 맞는 것 같고…"></textarea>
+                <div class="char-counter"><span id="char-count">0</span> / 500자</div>
+            </div>
+
+            <div class="step-nav" style="margin-top:32px;">
+                <button class="btn-ghost" onclick="goToStep(2)">← 이전</button>
+                <button class="btn-primary" id="btn-analyze" onclick="startAnalysis()">
+                    ✨ AI 분석 시작하기
+                </button>
+            </div>
+        </div>
+
+        <!-- ══ LOADING ══════════════════════════════════════════════════════════ -->
+        <div class="step-panel" id="step-loading">
+            <div class="loading-content">
+                <div class="loading-orb"></div>
+                <div class="loading-icon">🤖</div>
+                <h2 class="loading-title">분석 중입니다…</h2>
+                <p class="loading-desc">입력하신 경험 데이터를 바탕으로<br />AI가 패턴을 분석하고 있어요.</p>
+                <div class="loading-steps" id="loading-steps">
+                    <div class="loading-step active" id="ls-1">📅 경험 데이터 수집 중…</div>
+                    <div class="loading-step" id="ls-2">🔍 패턴 분석 중…</div>
+                    <div class="loading-step" id="ls-3">💡 인사이트 도출 중…</div>
+                    <div class="loading-step" id="ls-4">🚀 프로젝트 제안 생성 중…</div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /analyze-wrapper -->
+
+    <script src="/js/analyze.js"></script>
+</body>
+
+</html>
